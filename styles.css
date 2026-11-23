@@ -13,7 +13,7 @@
     --gutter: 48px;
     --page-margin: 48px;
     --content-max: 1344px;
-    --photo-size: 120px;
+    --name-line: 96px; /* name size and line height; the photo is this + 48 */
 
     --radius-circle: 50%;
     --divider-width: 1px;
@@ -43,30 +43,34 @@ code { font: inherit; } /* one typeface, no monospace */
 }
 .mp-page a:hover { text-decoration: none; }
 
-/* Header: two halves, no divider */
-.mp-header {
+/* Header: photo beside a block of name + links, then About below.
+   The photo is exactly as tall as that block: name line + 24 + links line (24).
+   The name never wraps: it steps down in size as the window narrows
+   (see the media queries at the end). */
+.mp-header { margin-bottom: var(--space-96); }
+.mp-id {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-24) var(--gutter);
-    margin-bottom: var(--space-96);
+    align-items: center;
+    gap: var(--space-24);
+    margin-bottom: var(--space-24);
 }
-.mp-id { display: flex; align-items: center; gap: var(--space-24); }
 .mp-photo {
     flex: none;
     display: block;
-    width: var(--photo-size);
-    height: var(--photo-size);
+    width: calc(var(--name-line) + 48px);
+    height: calc(var(--name-line) + 48px);
     border-radius: var(--radius-circle);
     object-fit: cover;
 }
 .mp-name {
     margin: 0 0 var(--space-24) -0.04em; /* optical alignment with the links */
-    font-size: 72px;
-    line-height: 72px;
+    font-size: var(--name-line);
+    line-height: var(--name-line);
     font-weight: 600;
     letter-spacing: -0.03em;
+    white-space: nowrap;
 }
+.mp-header p { max-width: 72ch; }
 .mp-links { display: flex; flex-wrap: wrap; gap: var(--space-24); }
 
 /* Sections */
@@ -119,9 +123,20 @@ code { font: inherit; } /* one typeface, no monospace */
 .mp-entry > :last-child { margin-bottom: 0; }
 .mp-measure p { max-width: 72ch; } /* one-column sections */
 
-/* Phones: a smaller name step (line height still a multiple of 12) and narrower margins */
+/* Name steps. The name is about 6.8x its size wide, so photo + gap + name needs
+   about 7.8x the line height + 72px. Each step switches before the row stops fitting. */
+@media (max-width: 939px) { :root { --name-line: 72px; } }  /* photo 120 */
+@media (max-width: 728px) { :root { --name-line: 48px; } }  /* photo 96 */
+
+/* Phones: narrower margins, one column */
 @media (max-width: 600px) {
     .mp-page { padding: var(--space-48) var(--space-24); }
-    .mp-name { font-size: 48px; line-height: 48px; }
     .mp-col { flex-basis: 100%; }
+}
+
+/* Smallest phones: no room beside the name, so the photo goes above it */
+@media (max-width: 493px) {
+    .mp-id { flex-direction: column; align-items: flex-start; }
+    .mp-photo { width: 96px; height: 96px; }
+    .mp-name { font-size: 40px; line-height: 48px; }
 }
