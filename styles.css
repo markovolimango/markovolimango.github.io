@@ -47,7 +47,7 @@ code { font: inherit; } /* one typeface, no monospace */
    The photo is exactly as tall as that block: name line + 24 + links line (24).
    The name never wraps: it steps down in size as the window narrows
    (see the media queries at the end). */
-.mp-header { margin-bottom: var(--space-96); }
+.mp-header { margin-bottom: var(--space-48); }
 .mp-id {
     display: flex;
     align-items: center;
@@ -71,6 +71,11 @@ code { font: inherit; } /* one typeface, no monospace */
     white-space: nowrap;
 }
 .mp-header p { max-width: 72ch; }
+/* Under the name: About and the schools, on the same two columns as Projects */
+.mp-about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-24) var(--gutter); }
+.mp-about > * { flex: 1 1 480px; min-width: 0; }
+.mp-edu { display: flex; flex-direction: column; gap: var(--space-24); }
+.mp-edu .mp-meta { font-style: italic; }
 .mp-links { display: flex; flex-wrap: wrap; gap: var(--space-24); }
 
 /* Sections */
@@ -131,7 +136,7 @@ code { font: inherit; } /* one typeface, no monospace */
 /* Phones: narrower margins, one column */
 @media (max-width: 600px) {
     .mp-page { padding: var(--space-48) var(--space-24); }
-    .mp-col { flex-basis: 100%; }
+    .mp-col, .mp-about > * { flex-basis: 100%; }
 }
 
 /* Smallest phones: no room beside the name, so the photo goes above it */

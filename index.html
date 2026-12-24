@@ -1,160 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Marko Popadić</title>
-    <meta content="Software Engineering student at the University of Belgrade, working on operating systems, embedded software and computer architecture."
-          name="description">
+    <meta content="Software Engineering student at the University of Belgrade." name="description">
     <meta content="website" property="og:type">
     <meta content="Marko Popadić" property="og:title">
-    <meta content="Software Engineering student at the University of Belgrade, working on operating systems, embedded software and computer architecture."
-          property="og:description">
+    <meta content="Software Engineering student at the University of Belgrade." property="og:description">
     <meta content="https://markovolimango.github.io/" property="og:url">
-    <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='600' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E"
-          rel="icon">
+    <link
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='600' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E"
+        rel="icon">
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,600;1,400&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
 </head>
-<body class="mp-page">
-<div class="mp-container">
 
-    <header class="mp-header">
-        <div class="mp-id">
-            <img alt="Marko Popadić" class="mp-photo" src="img/pfp.jpeg">
-            <div>
-                <h1 class="mp-name">Marko Popadić</h1>
-                <div class="mp-links">
-                    <a href="mailto:m.popadic05@gmail.com">Email</a>
-                    <a href="https://github.com/markovolimango">GitHub</a>
-                    <a href="https://www.linkedin.com/in/markodpopadic">LinkedIn</a>
+<body class="mp-page">
+    <div class="mp-container">
+
+        <header class="mp-header">
+            <div class="mp-id">
+                <img alt="Marko Popadić" class="mp-photo" src="img/pfp.jpeg">
+                <div>
+                    <h1 class="mp-name">Marko Popadić</h1>
+                    <div class="mp-links">
+                        <a href="mailto:m.popadic05@gmail.com">Email</a>
+                        <a href="https://github.com/markovolimango">GitHub</a>
+                        <a href="https://www.linkedin.com/in/markodpopadic">LinkedIn</a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <p>I'm a third-year Software Engineering student at the School of Electrical Engineering, University of
-            Belgrade, most interested in the layer where software meets hardware: operating systems, embedded
-            software and computer architecture. I'm on the embedded team of H-Bridges, our faculty's IEEE Future
-            Energy Challenge team. Before university I competed in mathematics and physics, and I still make small
-            games at game jams.</p>
-    </header>
-
-    <section class="mp-section">
-        <h2 class="mp-section-title">Projects</h2>
-        <div class="mp-columns">
-            <div class="mp-col">
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">RISC-V Kernel</h3>
-                    <p class="mp-meta">2026 · C, C++, RISC-V assembly</p>
-                    <p>A small operating system kernel for RISC-V. It started as the Operating Systems course
-                        project and I kept extending it well beyond that.</p>
-                    <p>Threads are preempted by a timer interrupt, each with its own kernel stack, and the context
-                        switch is written in RISC-V assembly. The scheduler is O(1): per-priority active and expired
-                        queues. User code runs in U-mode and enters the kernel through <code>ecall</code>.</p>
-                    <p>The heap uses boundary tags where one metadata block is both a chunk's footer and the next
-                        chunk's header, so freeing a chunk coalesces with its neighbours in constant time. I debug it
-                        with GDB against QEMU, running in Docker.</p>
-                    <a href="https://github.com/markovolimango/riscv-kernel">Source</a>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">Mini Shell</h3>
-                    <p class="mp-meta">2026 · C++</p>
-                    <p>A Unix-style shell with pipes and I/O redirection. Parsing, command construction and
-                        execution are separate layers, and failures go through an error hierarchy instead of return
-                        codes.</p>
-                    <p>The input and output streams are parameters of the entry point, so the tests drive the whole
-                        shell end to end with substituted streams.</p>
-                    <a href="https://github.com/markovolimango/mini-cli">Source</a>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">Checkers Bot</h3>
-                    <p class="mp-meta">2025 · C#</p>
-                    <p>A desktop checkers game in Avalonia UI where you play against a bot. The board is a set of
-                        bitboards, one 64-bit mask per piece type.</p>
-                    <p>The bot searches with minimax and alpha-beta pruning, deepening iteratively until the time
-                        limit you set runs out. Board and move logic are unit tested in GitHub Actions.</p>
-                    <a href="https://github.com/markovolimango/Checkers-Bot">Source</a>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">The Secret Laugh</h3>
-                    <p class="mp-meta">2024 · C#, Unity</p>
-                    <p>A 2D platformer made by a team of five in 48 hours for Global Game Jam 2024: find a hidden
-                        target by tickling them. I wrote the enemies, with randomised faces, hats and laughs, and
-                        built the level with its trampolines and moving platforms.</p>
-                    <div class="mp-links">
-                        <a href="https://globalgamejam.org/games/2024/secret-laugh-4">GGJ site</a>
-                        <a href="https://github.com/ugljesak/TheSecretLaugh">Source</a>
+            <div class="mp-about">
+                <p>I'm a third-year Software Engineering student in Belgrade, most interested in operating systems,
+                    embedded software and computer architecture. Before university I competed in mathematics, physics
+                    and programming. Part of H-Bridges, our university's IEEE IFEC team.</p>
+                <div class="mp-edu">
+                    <div>
+                        <h3 class="mp-entry-title">School of Electrical Engineering, University of Belgrade</h3>
+                        <p class="mp-meta">2024 – present · 9.72/10, 138 ECTS</p>
                     </div>
-                </article>
-            </div>
-            <div class="mp-col">
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">Logo Language Server</h3>
-                    <p class="mp-meta">2026 · Java</p>
-                    <p>A language server for the Logo programming language, with a VS Code client. It is a one-way
-                        pipeline (lexer, recursive descent parser, analysis) with the lsp4j types kept at the
-                        protocol boundary.</p>
-                    <p>Logo has no delimiters around arguments, so the parser resolves calls with an arity map it
-                        builds as it reads procedure definitions. Symbols resolve over a scope tree that stores
-                        definitions in order and searches in reverse, so a redefinition wins.</p>
-                    <p>The editor gets diagnostics, completion, hover, rename, go-to definition and folding.</p>
-                    <a href="https://github.com/markovolimango/logo-lsp">Source</a>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">JJ, a pitch coach</h3>
-                    <p class="mp-meta">2026 · React, WebSockets</p>
-                    <p>An AI coach for practising pitches, built by a team of three in 40 hours at the Garaža
-                        Frontier hackathon, where it placed third. You talk to a voice coach, present your slides,
-                        then answer questions from four AI judges and get a report.</p>
-                    <p>I built the frontend loop: the 3D judges with their own voices, streamed over WebSockets
-                        from the backend, which I co-designed.</p>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">Power-Line Fried Chicken</h3>
-                    <p class="mp-meta">2025 · C#, Unity</p>
-                    <p>A 2D action game made by a team of five in seven days for Bigmode Game Jam 2025. Out of more
-                        than 800 entries it placed 13th in fun and 16th in originality.</p>
-                    <p>I built the core game logic, with player and enemy movement synchronised to the beat of the
-                        music.</p>
-                    <div class="mp-links">
-                        <a href="https://itch.io/jam/bigmode-game-jam-2025/rate/3298066">Play</a>
-                        <a href="https://github.com/markovolimango/Power-Line-Trouble">Source</a>
+                    <div>
+                        <h3 class="mp-entry-title">Mathematical Grammar School, Belgrade</h3>
+                        <p class="mp-meta">2020 – 2024 · 5.0/5.0, Vuk Karadžić diploma</p>
                     </div>
-                </article>
-                <article class="mp-entry">
-                    <h3 class="mp-entry-title">Let's Get Wild</h3>
-                    <p class="mp-meta">2026 · C#, Unity</p>
-                    <p>A mobile racing game made by a team of three for Nordeus Game Jam 2026. You spawn cars with
-                        different powers to race an AI opponent that adapts to how well you play.</p>
-                    <p>I wrote the car movement along the track and the powers, one subclass per car, and balanced
-                        the hard mode.</p>
-                    <a href="https://fikusm9.itch.io/lets-get-wild">Play</a>
-                </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <section class="mp-section mp-measure">
-        <h2 class="mp-section-title">Experience</h2>
-        <article class="mp-entry">
-            <h3 class="mp-entry-title">Tutor at OlyPro</h3>
-            <p class="mp-meta">2024 – present</p>
-            <p>I prepare high school students for programming competitions in C and C++, and tutor mathematics
-                and physics.</p>
-            <a href="https://olypro.rs">OlyPro</a>
-        </article>
-        <article class="mp-entry">
-            <h3 class="mp-entry-title">Competitions</h3>
-            <p class="mp-meta">2018 – 2024</p>
-            <p>I competed at state level (category A) in mathematics and physics, winning several awards, and at
-                regional level in programming. I graduated from the Mathematical Grammar School in Belgrade.</p>
-        </article>
-    </section>
+        <section class="mp-section">
+            <h2 class="mp-section-title">Projects</h2>
+            <div class="mp-columns">
+                <div class="mp-col">
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">RISC-V Kernel</h3>
+                        <p class="mp-meta">2026 · C, C++, RISC-V assembly</p>
+                        <p>A small operating system kernel for RISC-V. It started as the Operating Systems course
+                            project and I kept extending it well beyond that.</p>
+                        <p>Threads are preempted by a timer interrupt, each with its own kernel stack, and the context
+                            switch is written in RISC-V assembly. The scheduler is O(1), with active and expired queues
+                            for each priority. User code runs in U-mode and enters the kernel through
+                            <code>ecall</code>.
+                        </p>
+                        <p>The heap uses boundary tags where one metadata block is both a chunk's footer and the next
+                            chunk's header, so freeing a chunk coalesces with its neighbours in constant time.</p>
+                        <a href="https://github.com/markovolimango/riscv-kernel">Source</a>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">JJ, a pitch coach</h3>
+                        <p class="mp-meta">2026 · React, WebSockets</p>
+                        <p>An AI coach for practising pitches, built by a team of three in 40 hours at the Garaža
+                            Frontier hackathon, where it placed third. You talk to a voice coach, present your slides,
+                            then answer questions from four AI judges and get a report.</p>
+                        <p>I built the frontend loop: the 3D judges with their own voices, streamed over WebSockets from
+                            the backend, which I co-designed.</p>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Power-Line Fried Chicken</h3>
+                        <p class="mp-meta">2025 · C#, Unity</p>
+                        <p>A 2D action game made by a team of five in seven days for Bigmode Game Jam 2025. Out of more
+                            than 800 entries it placed 13th in originality and 16th in fun.</p>
+                        <p>I built the core game logic, with player and enemy movement synchronised to the beat of the
+                            music.</p>
+                        <div class="mp-links">
+                            <a href="https://itch.io/jam/bigmode-game-jam-2025/rate/3298066">Play</a>
+                            <a href="https://github.com/markovolimango/Power-Line-Trouble">Source</a>
+                        </div>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">The Secret Laugh</h3>
+                        <p class="mp-meta">2024 · C#, Unity</p>
+                        <p>A 2D platformer made by a team of five in 48 hours for Global Game Jam 2024: find a hidden
+                            target by tickling them.</p>
+                        <p>I wrote the enemies, with randomised faces, hats and laughs, and built the level with its
+                            trampolines and moving platforms.</p>
+                        <div class="mp-links">
+                            <a href="https://globalgamejam.org/games/2024/secret-laugh-4">GGJ site</a>
+                            <a href="https://github.com/ugljesak/TheSecretLaugh">Source</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="mp-col">
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Logo Language Server</h3>
+                        <p class="mp-meta">2026 · Java</p>
+                        <p>A language server for the Logo programming language, with a VS Code client. It is a one-way
+                            pipeline (lexer, recursive descent parser, analysis) with the lsp4j types kept at the
+                            protocol boundary.</p>
+                        <p>Logo has no delimiters around arguments, so the parser resolves calls with an arity map it
+                            builds as it reads procedure definitions. Symbols resolve over a scope tree that stores
+                            definitions in order and searches in reverse, so a redefinition wins.</p>
+                        <p>The editor gets diagnostics, completion, hover, rename, go-to definition and folding.</p>
+                        <a href="https://github.com/markovolimango/logo-lsp">Source</a>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Mini Shell</h3>
+                        <p class="mp-meta">2026 · C++</p>
+                        <p>A Unix-style shell with pipes and I/O redirection. Parsing, command construction and
+                            execution are separate layers, and failures go through an error hierarchy instead of return
+                            codes.</p>
+                        <p>The input and output streams are parameters of the entry point, so the tests drive the whole
+                            shell end to end with substituted streams.</p>
+                        <a href="https://github.com/markovolimango/mini-cli">Source</a>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Checkers Bot</h3>
+                        <p class="mp-meta">2025 · C#</p>
+                        <p>A desktop checkers game in Avalonia UI where you play against a bot. The board is a set of
+                            bitboards, one 64-bit mask per piece type.</p>
+                        <p>The bot searches with minimax and alpha-beta pruning, deepening iteratively until the time
+                            limit you set runs out.</p>
+                        <a href="https://github.com/markovolimango/Checkers-Bot">Source</a>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">picoCPU</h3>
+                        <p class="mp-meta">2026 · Verilog</p>
+                        <p>A 16-bit multi-cycle CPU for the picoComputer instruction set, with direct and indirect
+                            addressing and subroutine calls.</p>
+                        <p>It runs on a Cyclone V FPGA board, taking input from the switches and showing the program
+                            counter and stack pointer on the displays. I simulate it with a testbench in Icarus Verilog.
+                        </p>
+                        <a href="https://github.com/markovolimango/vlsi-projekat">Source</a>
+                    </article>
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Let's Get Wild</h3>
+                        <p class="mp-meta">2026 · C#, Unity</p>
+                        <p>A mobile racing game made by a team of three for Nordeus Game Jam 2026. You spawn cars with
+                            different powers to race an AI opponent that adapts to how well you play.</p>
+                        <p>I wrote the car movement along the track and the powers, one subclass per car, and balanced
+                            the hard mode.</p>
+                        <a href="https://fikusm9.itch.io/lets-get-wild">Play</a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <p class="mp-footer">Marko Popadić, Belgrade, 2026</p>
+        <section class="mp-section">
+            <h2 class="mp-section-title">Experience</h2>
+            <div class="mp-columns">
+                <div class="mp-col">
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">H-Bridges, embedded team</h3>
+                        <p class="mp-meta">2026 – present · C++, TI C2000</p>
+                        <p>Part of the embedded team writing firmware for our university's converter in the IEEE
+                            International Future Energy Challenge.</p>
+                    </article>
+                </div>
+                <div class="mp-col">
+                    <article class="mp-entry">
+                        <h3 class="mp-entry-title">Tutor at OlyPro</h3>
+                        <p class="mp-meta">2024 – present · C, C++</p>
+                        <p>I prepare high school students for programming competitions in C and C++, and tutor
+                            mathematics and physics.</p>
+                        <a href="https://olypro.rs">OlyPro</a>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-</div>
+        <p class="mp-footer">Marko Popadić, Belgrade, 2026</p>
+
+    </div>
 </body>
+
 </html>
